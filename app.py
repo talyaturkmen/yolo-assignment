@@ -1,20 +1,22 @@
 import io
+from pathlib import Path
 import cv2
 import numpy as np
 import streamlit as st
 from PIL import Image
 from ultralytics import YOLO
 
-st.set_page_config(page_title="Construction-PPE Detector", layout="wide")
-st.title("Construction-PPE Object Detection (YOLO11n)")
+st.set_page_config(page_title="PPE & Safety Object Detector", layout="wide")
+st.title("PPE & Safety Object Detection (YOLO11n)")
 st.markdown(
-    "Upload a construction-site image to detect Personal Protective Equipment (PPE) "
-    "using a fine-tuned **YOLO11 Nano** model."
+    "Upload an image to detect Personal Protective Equipment (PPE) "
+    "and safety compliance using a fine-tuned **YOLO11 Nano** model."
 )
 
 @st.cache_resource
 def load_model():
-    return YOLO("best.pt")
+    model_path = Path(__file__).resolve().parent / "best.pt"
+    return YOLO(str(model_path))
 
 model = load_model()
 
